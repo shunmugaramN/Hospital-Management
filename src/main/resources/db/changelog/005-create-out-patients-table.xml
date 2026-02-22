@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="005-create-out-patients" author="hospital-dev">
+        <createTable tableName="out_patients">
+            <column name="id" type="BIGSERIAL"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="patient_id" type="VARCHAR(30)"><constraints unique="true" nullable="false"/></column>
+            <column name="first_name" type="VARCHAR(50)"><constraints nullable="false"/></column>
+            <column name="last_name" type="VARCHAR(50)"><constraints nullable="false"/></column>
+            <column name="email" type="VARCHAR(100)"><constraints unique="true" nullable="false"/></column>
+            <column name="phone" type="VARCHAR(15)"><constraints nullable="false"/></column>
+            <column name="gender" type="VARCHAR(10)"><constraints nullable="false"/></column>
+            <column name="date_of_birth" type="DATE"/>
+            <column name="blood_group" type="VARCHAR(15)"/>
+            <column name="address" type="VARCHAR(500)"/>
+            <column name="emergency_contact_name" type="VARCHAR(100)"/>
+            <column name="emergency_contact_phone" type="VARCHAR(15)"/>
+            <column name="appointment_date" type="TIMESTAMP"><constraints nullable="false"/></column>
+            <column name="department" type="VARCHAR(50)"><constraints nullable="false"/></column>
+            <column name="doctor_id" type="BIGINT"/>
+            <column name="reason_for_visit" type="VARCHAR(500)"/>
+            <column name="diagnosis" type="VARCHAR(500)"/>
+            <column name="status" type="VARCHAR(20)"><constraints nullable="false"/></column>
+            <column name="follow_up_date" type="TIMESTAMP"/>
+            <column name="insurance_provider" type="VARCHAR(100)"/>
+            <column name="insurance_number" type="VARCHAR(50)"/>
+            <column name="notes" type="TEXT"/>
+            <column name="is_active" type="BOOLEAN" defaultValueBoolean="true"><constraints nullable="false"/></column>
+            <column name="created_at" type="TIMESTAMP"><constraints nullable="false"/></column>
+            <column name="updated_at" type="TIMESTAMP"/>
+        </createTable>
+        <createIndex tableName="out_patients" indexName="idx_op_status"><column name="status"/></createIndex>
+        <createIndex tableName="out_patients" indexName="idx_op_department"><column name="department"/></createIndex>
+        <createIndex tableName="out_patients" indexName="idx_op_doctor"><column name="doctor_id"/></createIndex>
+        <createIndex tableName="out_patients" indexName="idx_op_active"><column name="is_active"/></createIndex>
+    </changeSet>
+
+</databaseChangeLog>

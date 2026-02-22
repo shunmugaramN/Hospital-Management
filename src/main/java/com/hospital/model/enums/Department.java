@@ -1,0 +1,26 @@
+package com.hospital.model.enums;
+
+public enum Department {
+    CARDIOLOGY,
+    NEUROLOGY,
+    ORTHOPEDICS,
+    PEDIATRICS,
+    ONCOLOGY,
+    RADIOLOGY,
+    EMERGENCY,
+    GENERAL_SURGERY,
+    GYNECOLOGY,
+    DERMATOLOGY,
+    PSYCHIATRY,
+    OPHTHALMOLOGY,
+    ENT,
+    NEPHROLOGY,
+    GASTROENTEROLOGY,
+    UROLOGY,
+    PULMONOLOGY,
+    ENDOCRINOLOGY,
+    ANESTHESIOLOGY,
+    PATHOLOGY,
+    ICU,
+    ADMINISTRATION
+}

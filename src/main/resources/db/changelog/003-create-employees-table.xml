@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="003-create-employees" author="hospital-dev">
+        <createTable tableName="employees">
+            <column name="id" type="BIGSERIAL"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="employee_id" type="VARCHAR(20)"><constraints unique="true" nullable="false"/></column>
+            <column name="first_name" type="VARCHAR(50)"><constraints nullable="false"/></column>
+            <column name="last_name" type="VARCHAR(50)"><constraints nullable="false"/></column>
+            <column name="email" type="VARCHAR(100)"><constraints unique="true" nullable="false"/></column>
+            <column name="phone" type="VARCHAR(15)"><constraints nullable="false"/></column>
+            <column name="gender" type="VARCHAR(10)"><constraints nullable="false"/></column>
+            <column name="date_of_birth" type="DATE"/>
+            <column name="department" type="VARCHAR(50)"><constraints nullable="false"/></column>
+            <column name="designation" type="VARCHAR(100)"><constraints nullable="false"/></column>
+            <column name="employee_type" type="VARCHAR(20)"/>
+            <column name="blood_group" type="VARCHAR(15)"/>
+            <column name="joining_date" type="DATE"/>
+            <column name="address" type="VARCHAR(500)"/>
+            <column name="salary" type="DECIMAL(12,2)"/>
+            <column name="emergency_contact" type="VARCHAR(15)"/>
+            <column name="is_active" type="BOOLEAN" defaultValueBoolean="true"><constraints nullable="false"/></column>
+            <column name="created_at" type="TIMESTAMP"><constraints nullable="false"/></column>
+            <column name="updated_at" type="TIMESTAMP"/>
+        </createTable>
+        <createIndex tableName="employees" indexName="idx_employees_department"><column name="department"/></createIndex>
+        <createIndex tableName="employees" indexName="idx_employees_active"><column name="is_active"/></createIndex>
+    </changeSet>
+
+</databaseChangeLog>
