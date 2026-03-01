@@ -30,9 +30,9 @@ public class DoctorController {
 
     private final DoctorService doctorService;
 
-    public DoctorController(DoctorService doctorService) {
-        this.doctorService = doctorService;
-    }
+    // public DoctorController(DoctorService doctorService) {
+    //     this.doctorService = doctorService;
+    // }
 
     @PostMapping
     @Operation(summary = "Register a new doctor", description = "Creates a new doctor record")
